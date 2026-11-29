@@ -452,6 +452,9 @@ dialog.film.tall .fbox{aspect-ratio:9/16;min-height:0;width:max(200px,min(100%,c
 .take .go{margin:0 0 26px}
 .take .go+.why{padding-top:22px;border-top:1px solid var(--line)}
 
+/* v0.8: partner credit under the contact title */
+.contact .partner{display:inline-flex;align-items:center;gap:10px;margin:calc(-1 * clamp(10px,1.5vw,18px)) 0 clamp(20px,2.6vw,28px);padding:7px 12px;border:1px solid var(--line);font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:.04em;color:var(--soft)}
+.contact .partner::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 /* D06: two contact cards while the résumé is not linked */
 .cgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
 @media (max-width:820px){.cgrid.two{grid-template-columns:1fr}}
@@ -668,6 +671,7 @@ dialog.film.tall .fbox{aspect-ratio:9/16;min-height:0;width:max(200px,min(100%,c
   <section id="contact" class="scene wrap contact" aria-labelledby="h-contact" data-sc="06">
     <div class="slatebar" aria-hidden="true"><span class="sc">SC 06</span><span>Contact</span><i class="ln" data-rv="line"></i><span>TC 00:03:28:00</span><span class="rt">End of reel</span></div>
     <div class="sh"><h2 id="h-contact" data-t="contactTitle" data-rv="focus"></h2></div>
+<p class="partner" data-t="partner"></p>
     <div class="cgrid" id="cgrid"></div>
   </section>
 </main>
@@ -688,6 +692,7 @@ dialog.film.tall .fbox{aspect-ratio:9/16;min-height:0;width:max(200px,min(100%,c
 const DRAFT=false;
 const EMAIL="pobxd0101@gmail.com";
 const INSTAGRAM="https://www.instagram.com/ai.pob/";
+const SERIES_IG="https://www.instagram.com/bong.duman/";
 const RESUME_URL="";   /* add the PDF path when ready */
 
 const I18N={
@@ -708,13 +713,13 @@ const I18N={
   aboutTitle:"카메라 뒤에서 <em>시작했습니다.</em>",
   about1:"조명을 세우고 카메라를 잡던 현장 경험이 지금의 구도와 빛 설계에 그대로 쓰입니다.",
   about2:"뮤직비디오 현장에서는 조명팀과 A캠 보조를, 다큐멘터리에서는 감독을 맡았고, 인포머셜과 타임랩스를 기획·연출했습니다. AI 영상에서도 프롬프트를 쓰기 전에 광원의 방향과 색온도, 화각과 카메라 높이를 실제 촬영처럼 먼저 설계합니다. 숲속 브이로그에는 부드러운 자연광을, 지하 링의 액션에는 대비가 강한 인공광을 쓰는 식으로 작품의 주제마다 빛과 렌즈를 다르게 세팅하고, 컷이 바뀌어도 조명의 연속성이 유지되도록 맞춥니다.",
-  contactTitle:"함께 만들 <em>다음 장면</em>을 기다립니다.",draft:"v0.7.9",
+  contactTitle:"함께 만들 <em>다음 장면</em>을 기다립니다.",draft:"v0.8",
   watch:"영상 보기",runtime:"러닝타임",ratio:"비율",tools:"툴",year:"연도",
   fIntent:"의도",fDecision:"연출 판단",fWatch:"볼 지점",temp:"임시",play:"▶ 재생",
   idle:"단계를 누르면 내용이 열립니다",hint:"프레임을 고르면 확대경에 표시됩니다",
   prev:"이전 작품",next:"다음 작품",watchOf:t=>`${t} 영상 보기 (새 탭)`,
   gPrev:"이전 클립",gNext:"다음 클립",gPause:"자동 재생 멈춤",gPlay:"자동 재생",gMore:"인스타그램에서 보기",gMoreYt:"유튜브에서 보기",playFilm:"영상 재생",playOf:t=>`${t} 영상 재생`,openYt:"YouTube에서 열기",close:"닫기",gWait:"대기",gPauseW:"자동 재생 대기 중. 누르면 멈춤",gFail:"재생할 수 없습니다. 눌러서 다시 시도하세요",
-  cEmail:"이메일",cInsta:"인스타그램",cResume:"이력서",copy:"주소 복사",copied:"복사됨",mail:"메일 쓰기",resumeSoon:"PDF 준비 중",resumeNote:"최신화 후 추가됩니다.",resumeGet:"PDF 내려받기",instaNote:"작업 과정과 새 영상을 올립니다."},
+  cEmail:"이메일",cInsta:"인스타그램",cResume:"이력서",copy:"주소 복사",copied:"복사됨",mail:"메일 쓰기",resumeSoon:"PDF 준비 중",resumeNote:"최신화 후 추가됩니다.",resumeGet:"PDF 내려받기",instaNote:"작업 과정과 새 영상을 올립니다.",partner:"크리에이터 파트너 · 타입캐스트 앱 1기 (2026.12)",cSeries:"시리즈 계정",seriesNote:"〈만복동 방범대〉 시리즈를 올립니다."},
  en:{role:"AI Film Director",navSel:"Selected",navWorks:"Work",navGenres:"Genres",navProcess:"Process",navAbout:"About",navContact:"Contact",
   h1:[["Bringing"],["unseen scenes"],["into <em>frame.</em>"]],
   rolel:"<span class=\"ph\">Beyond the camera’s reach,</span> <span class=\"ph\">I build new worlds with AI.</span>",
@@ -732,13 +737,13 @@ const I18N={
   aboutTitle:"It started <em>behind the camera.</em>",
   about1:"My experience on set informs how I frame and light AI-generated scenes.",
   about2:"I worked on the lighting crew and as an A-camera assistant on a music video, directed a documentary, and planned and directed an infomercial and a timelapse. Before writing prompts, I plan the direction and color temperature of the light, the field of view and the camera height. Soft natural light for the forest vlog, high-contrast artificial light for the underground fight: the setup changes with each film's subject, and I check that the lighting stays consistent across cuts.",
-  contactTitle:"Let's make <em>the next scene</em> together.",draft:"v0.7.9",
+  contactTitle:"Let's make <em>the next scene</em> together.",draft:"v0.8",
   watch:"Watch the film",runtime:"Runtime",ratio:"Ratio",tools:"Tools",year:"Year",
   fIntent:"Intent",fDecision:"Direction",fWatch:"Watch for",temp:"TEMP",play:"▶ Play",
   idle:"Choose a stage to open it",hint:"Pick a frame to see it under the loupe",
   prev:"Previous work",next:"Next work",watchOf:t=>`Watch ${t} (new tab)`,
   gPrev:"Previous clip",gNext:"Next clip",gPause:"Pause autoplay",gPlay:"Autoplay",gMore:"View on Instagram",gMoreYt:"View on YouTube",playFilm:"Play film",playOf:t=>`Play ${t}`,openYt:"Open on YouTube",close:"Close",gWait:"Queued",gPauseW:"Autoplay queued. Press to stop",gFail:"Could not play. Press to retry",
-  cEmail:"Email",cInsta:"Instagram",cResume:"Résumé",copy:"Copy address",copied:"Copied",mail:"Write an email",resumeSoon:"PDF coming soon",resumeNote:"Will be added once updated.",resumeGet:"Download PDF",instaNote:"Process notes and new films."}
+  cEmail:"Email",cInsta:"Instagram",cResume:"Résumé",copy:"Copy address",copied:"Copied",mail:"Write an email",resumeSoon:"PDF coming soon",resumeNote:"Will be added once updated.",resumeGet:"Download PDF",instaNote:"Process notes and new films.",partner:"Creator Partner · Typecast app, 1st cohort (Dec 2026)",cSeries:"Series account",seriesNote:"Home of the Manbok-dong Neighborhood Watch series."}
 };
 
 /* ONE ROW PER FILM (contests & shorts). Add a row and a card appears.
@@ -772,6 +777,9 @@ const WORKS=[
    intent:"An AI auto-reply standing in for a grandson, against a grandfather's slow texts: what convenient messaging leaves out. When the two meet again they try voice input together, showing technology that helps a person say their own words.",
    decision:"I designed the film's direction and production flow, and refined it scene by scene with my teammate. The grandfather always faces right and the grandson left, so they face each other across separate spaces. Eating alone and eating together are framed in the same symmetrical wide shot, so the empty seat is visibly filled.",
    watch:"The grandson sitting across the table where the grandfather once ate alone, and their eyelines meeting in one frame."}},
+ {id:"manbok",featured:0,poster:"img/manbok.jpg",posterAspect:"16/9",videoAspect:"16:9",rt:"00:58",year:"2026",tools:["Nano Banana Pro","GPT Image 2.6","Seedance 2.5"],url:"https://youtu.be/zrFmtwTK2fc",
+  ko:{t:"만복동 방범대",s:"오리지널 시리즈 · 트레일러",line:"아기 얼굴의 31년 차 방범대 소장이 동네의 사소한 의뢰를 해결하는 실사풍 다큐 패러디.",credit:"1인 총괄 제작"},
+  en:{t:"Manbok-dong Neighborhood Watch",s:"Original series · Trailer",line:"A deadpan documentary parody: a baby-faced watch chief, 31 years on the job, takes on the neighborhood's smallest requests.",credit:"Solo production"}},
  {id:"promise",featured:0,poster:"img/promise.jpg",posterAspect:"16/9",videoAspect:"16:9",rt:"01:00",year:"2026",tools:["GPT Image","Kling 3.0·O3","Seedance 2.5"],url:"https://youtu.be/WiZpGh9fusw",
   ko:{t:"약속",s:"건설 추락사고 예방 콘텐츠 공모전",line:"아이와 나눈 약속을 안전고리의 '찰칵' 소리로 이은 건설 안전 단편.",credit:"팀 2인 · 기획·연출 보조, AI 프롬프팅"},
   en:{t:"The Promise",s:"Construction Fall Prevention Content Contest",line:"A safety short that ties a child's promise to the click of a safety hook.",credit:"Two-person team · planning and direction support, AI prompting"}},
@@ -994,8 +1002,9 @@ function renderContact(){
   <div class="cb"><span class="k">${T.cEmail}</span><span class="v" id="emailText">${EMAIL}</span>
    <div class="row"><button type="button" class="sbtn" id="copyEmail">${T.copy}</button><a class="sbtn" href="mailto:${EMAIL}">${T.mail}</a></div></div>
   <a class="cb" href="${INSTAGRAM}" target="_blank" rel="noopener" data-frame="INSTAGRAM"><span class="k">${T.cInsta}</span><span class="v">@ai.pob ↗</span><small>${T.instaNote}</small></a>
+ <a class="cb" href="${SERIES_IG}" target="_blank" rel="noopener" data-frame="SERIES"><span class="k">${T.cSeries}</span><span class="v">@bong.duman ↗</span><small>${T.seriesNote}</small></a>
   ${RESUME_URL?`<a class="cb" href="${RESUME_URL}" target="_blank" rel="noopener"><span class="k">${T.cResume}</span><span class="v">${T.resumeGet} ↗</span></a>`:""}`;
- $("cgrid").classList.toggle("two",!RESUME_URL);
+ $("cgrid").classList.toggle("two",false);
 }
 
 /* ---------- genre reel ----------
